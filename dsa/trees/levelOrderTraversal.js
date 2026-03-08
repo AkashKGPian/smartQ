@@ -18,20 +18,21 @@ function levelOrderTraversal(root) {
   if (root === null) return [];
 
   const result = [];
-  const queue = [root];
+  let queue = [root];
 
   while (queue.length > 0) {
-    const levelSize = queue.length;
     const level = [];
+    const nextQueue = [];
 
-    for (let i = 0; i < levelSize; i++) {
-      const node = queue.shift();
+    for (let i = 0; i < queue.length; i++) {
+      const node = queue[i];
       level.push(node.val);
-      if (node.left) queue.push(node.left);
-      if (node.right) queue.push(node.right);
+      if (node.left) nextQueue.push(node.left);
+      if (node.right) nextQueue.push(node.right);
     }
 
     result.push(level);
+    queue = nextQueue;
   }
 
   return result;

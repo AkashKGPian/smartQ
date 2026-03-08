@@ -15,10 +15,11 @@ function bfs(graph, start) {
   const visited = new Set();
   const result = [];
   const queue = [start];
+  let front = 0;
   visited.add(start);
 
-  while (queue.length > 0) {
-    const node = queue.shift();
+  while (front < queue.length) {
+    const node = queue[front++];
     result.push(node);
 
     for (const neighbor of (graph[node] || [])) {
